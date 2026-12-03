@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+
+  /* Neutral surface steps (one cool-neutral family; depth comes from surface step, not shadow) */
+  --ac-well: #09090b;
+  --ac-canvas: #101012;
+  --ac-chrome: #131316;
+  --ac-surface: #17171b;
+  --ac-raised: #222228;
+  --ac-hover: rgba(255, 255, 255, 0.05);
+
+  /* Hairlines */
+  --ac-line: rgba(255, 255, 255, 0.08);
+  --ac-line-faint: rgba(255, 255, 255, 0.05);
+  --ac-line-strong: rgba(255, 255, 255, 0.14);
+
+  /* Typography & opaque icons */
+  --ac-text-strong: #ededf0;
+  --ac-text: #9d9da6;
+  --ac-text-faint: #676770;
+  --ac-icon: #9d9da6;
+  --ac-icon-faint: #585860;
+
+  /* Single restrained accent */
+  --ac-accent: #3b82f6;
+  --ac-accent-hover: #2563eb;
+  --ac-accent-soft: rgba(59, 130, 246, 0.14);
+  --ac-accent-text: #93c5fd;
+
+  /* Semantic statuses */
+  --ac-speech: #34b888;
+  --ac-speech-dim: #258764;
+  --ac-cut: #d9534f;
+  --ac-cut-soft: rgba(217, 83, 79, 0.09);
+  --ac-cut-text: #f19491;
+  --ac-ff: #e5a93b;
+  --ac-ff-soft: rgba(229, 169, 59, 0.08);
+  --ac-ff-text: #f3ca77;
+  --ac-success-text: #4ade80;
+  --ac-success-soft: rgba(34, 197, 94, 0.12);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--ac-well);
+    color: var(--ac-text-strong);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Precision range sliders (consistent across inspector and timeline) */
+.ac-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ac-raised);
+  outline: none;
+  cursor: pointer;
+}
+
+.ac-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ac-text-strong);
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.ac-range:hover::-webkit-slider-thumb {
+  background: #ffffff;
+}
+
+.ac-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--ac-accent);
+}
+
+.ac-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ac-text-strong);
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle diagonal hatch for excluded (dropped) silence intervals */
+.ac-cut-hatch {
+  background-color: var(--ac-cut-soft);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(255, 255, 255, 0.03) 6px,
+    rgba(255, 255, 255, 0.03) 7px
+  );
+}
+
+/* Thin CSS ring spinner (replaces generic spinning Sparkles) */
+@keyframes ac-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ac-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-top-color: var(--ac-text-strong);
+  animation: ac-spin 0.75s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-spinner {
+    animation: none;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}

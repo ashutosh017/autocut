@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AutoCut",
+  "version": "0.1.0",
+  "identifier": "com.autocut.app",
+  "build": {
+    "beforeDevCommand": "bun run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "AutoCut",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 960,
+        "minHeight": 680,
+        "resizable": true,
+        "decorations": true
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["**", "/**"]
+      }
+    }
+  },
+  "plugins": {
+    "dialog": null,
+    "fs": null
+  }
+}
